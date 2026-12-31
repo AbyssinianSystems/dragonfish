@@ -1,0 +1,52 @@
+# SPDX-FileCopyrightText: 2026 Abyssinian Systems
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Builds and runs the RAW spike on Linux and Windows. Only when the spike changes.
+
+name: raw-spike
+
+on:
+  pull_request:
+    paths: ["spikes/raw/**", ".github/workflows/raw-spike.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: raw-spike-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  run:
+    name: raw spike (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
+        with:
+          toolchain: "1.100.1"
+          components: rustfmt, clippy
+      - name: Format
+        run: cd spikes/raw && cargo fmt --check
+      - name: Run the spike
+        env:
+          WORK: ${{ runner.temp }}
+        run: |
+          work="$WORK/raw-spike"
+          if [ "$RUNNER_OS" = Windows ]; then work="$(cygpath -m "$work")"; fi
+          set -o pipefail
+          spikes/raw/run-ci "$work" 2>&1 | tee "$work.log"
+      - name: Lint
+        env:
+          WORK: ${{ runner.temp }}
+        run: |
+          if [ "$RUNNER_OS" = Windows ]; then WORK="$(cygpath -m "$WORK")"; fi
+          cd spikes/raw && LIBRAW_SRC="$WORK/raw-spike/LibRaw-0.22.3" cargo clippy --release --all-targets --locked -- -D warnings

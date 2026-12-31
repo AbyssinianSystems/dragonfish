@@ -1,0 +1,11 @@
+# SPDX-FileCopyrightText: 2026 Abyssinian Systems
+# SPDX-License-Identifier: CC-BY-SA-4.0
+# Files the CI run downloads: release tag and name. Hashes are in samples.tsv.
+v1	Apple-iPhone-12-Pro.DNG
+v1	DJI-Mavic-3-Pro.DNG
+v1	Fujifilm-X-T4.RAF
+v1	Sony-a7III.ARW
+v2	Canon-EOS-R8.CR3
+v2	Fujifilm-X-T6-Compressed.RAF
+v1	Nikon-Z6III.NEF
+v2	Nikon-Z8-HE.NEF

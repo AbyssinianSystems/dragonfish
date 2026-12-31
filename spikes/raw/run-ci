@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Abyssinian Systems
+# SPDX-License-Identifier: GPL-3.0-or-later
+#
+# Fetches LibRaw and a few CC0 samples, runs the tests, and compares what both libraries say with
+# expected-probe.txt, which was made on Linux. Then develops one file each way.
+# Usage: spikes/raw/run-ci WORK_DIR [--update]
+set -euo pipefail
+work="$1"
+update="${2:-}"
+cd "$(dirname "$0")"
+mkdir -p "$work/raw"
+
+fetch() { # url file sha256
+  [ -f "$2" ] || curl -fsSL --retry 4 -o "$2" "$1"
+  echo "$3  $2" | sha256sum -c -
+}
+
+fetch https://www.libraw.org/data/LibRaw-0.22.3.tar.gz "$work/libraw.tar.gz" \
+  789f3c33466210a1a0907f747a97c715d21bbf4af712f257fcbbd90111b227e4
+(cd "$work" && tar xzf libraw.tar.gz)
+export LIBRAW_SRC="$work/LibRaw-0.22.3"
+
+files=()
+while IFS=$'\t' read -r tag name; do
+  case "$tag" in "" | \#*) continue ;; esac
+  file="${tag}_$name"
+  sha=$(awk -F'\t' -v f="$file" '$1 == f { print $3 }' samples.tsv)
+  [ -n "$sha" ] || { echo "$file is not in samples.tsv" >&2; exit 1; }
+  fetch "https://github.com/tellodaniel/revelraw-sample-raw-files/releases/download/$tag/$name" "$work/raw/$file" "$sha"
+  files+=("$work/raw/$file")
+done < ci-samples.tsv
+
+cargo test --release --locked
+cargo run --release --locked -- probe "${files[@]}" | tr -d '\r' > "$work/probe.txt"
+if [ "$update" = --update ]; then
+  cp "$work/probe.txt" expected-probe.txt
+else
+  diff -u expected-probe.txt "$work/probe.txt"
+  echo "same as expected-probe.txt"
+fi
+cargo run --release --locked -- reference "$work/raw/v2_Canon-EOS-R8.CR3" "$work/raw/v1_DJI-Mavic-3-Pro.DNG"
+# rawler reads the first, LibRaw the second.
+cargo run --release --locked -- develop "$work/raw/v2_Canon-EOS-R8.CR3" "$work/r8.png" --ev 1 --kelvin 5200 --crop 0.1,0.1,0.9,0.9
+cargo run --release --locked -- develop "$work/raw/v2_Fujifilm-X-T6-Compressed.RAF" "$work/xt6.png"
+ls -l "$work"/*.png
