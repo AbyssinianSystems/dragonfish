@@ -122,10 +122,13 @@ Nikon High Efficiency is intoPIX's TicoRAW, which [intoPIX calls patented](https
 
 This thread listed rawler's source files, read its public types, and saw single lines of its decoders in searches (NEF, ARW, RAF, CR3, DNG and others). It read LibRaw's headers and changelog and compiled its source. It must not write our own decoders. The develop step was written without opening either library's develop or demosaic code.
 
+## Windows
+
+CI builds the spike on Windows with Microsoft's compiler and runs it on 8 of the files (`spikes/raw/run-ci`). What both libraries report, pixel comparison included, is the same as on Linux. Speed was not measured there.
+
 ## Not tested
 
-- **Running on Windows.** The spike builds for Windows (MinGW). It has not run there: Wine crashes in the test machine even on an empty program. It needs CI or a Windows computer.
-- macOS, and a build with Microsoft's compiler.
+- macOS.
 - Real JPEG XL DNGs, such as newer iPhones write, and real lossy DNGs from Adobe.
 - Nikon High Efficiency beyond two Z8 files, pixel shift, dual pixel, medium format, Canon sRAW.
 - The sandbox and the port. That is #3.
