@@ -4,7 +4,7 @@ Dragonfish is the photo library and RAW developer of [Hadal](https://github.com/
 
 ## Status
 
-Nothing to run yet. The repository holds the project setup. The RAW decoding and developing spike comes next (#2).
+Nothing to run yet. RAW files will be decoded by rawler, then LibRaw, and developed by our own code. The spike behind that: [`docs/raw-spike.md`](docs/raw-spike.md).
 
 ## Licence
 

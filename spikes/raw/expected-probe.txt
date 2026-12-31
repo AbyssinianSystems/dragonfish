@@ -1,0 +1,37 @@
+LibRaw 0.22.3-Release
+== v1_Apple-iPhone-12-Pro.DNG
+  rawler: Apple iPhone 12 Pro | readout 4032x3024x3 active 0,0 4032x3024 crop none | pattern  | black [0.0, 0.0, 0.0] white [65535.0, 65535.0, 65535.0] | wb 2.227/1.849 | matrix 0.9145 1.3095 0.4307 | orient 6 | linear [A, D65] bps=16 | peak 65535 x31
+  libraw: Apple iPhone13,3 back camera | readout 4032x3024x3 active 0,0 4032x3024 crop none | pattern  | black [0.0, 0.0, 0.0] white [65535.0, 65535.0, 65535.0] | wb 2.227/1.849 | matrix 0.9145 1.3095 0.4307 | orient 6 | lossless_dng_load_raw() data_errors=0 warn=0x0 flags=0x10250 | peak 65535 x34
+  sensor data: 2.4671% identical, largest difference 65535, shift 0,0
+  difference: 1% -20 median 0 99% 20 mean -0.276, 2 above 64 first at 1374,44: 0 and 65535
+== v1_DJI-Mavic-3-Pro.DNG
+  rawler: DJI FC4382 | readout 4032x3024x1 active 0,0 4032x3024 crop 4,4 4024x3016 | pattern GRBG | black [1024.0, 1024.0, 1024.0, 1024.0] white [65472.0, 65472.0, 65472.0] | wb 1.952/1.703 | matrix 0.7424 1.2366 0.5078 | orient 1 | cfa [A, D65] bps=16 | peak 60136 x1
+  libraw: DJI FC4382 | readout 4032x3024x1 active 0,0 4032x3024 crop 4,4 4024x3016 | pattern GRBG | black [1024.0, 1024.0, 1024.0, 1024.0] white [65472.0, 65472.0, 65472.0] | wb 1.952/1.703 | matrix 0.7424 1.2366 0.5078 | orient 1 | lossless_dng_load_raw() data_errors=0 warn=0x0 flags=0x10250 | peak 60136 x1
+  sensor data: 100.0000% identical, largest difference 0, shift 0,0
+  difference: 1% 0 median 0 99% 0 mean 0.000, 0 above 64
+== v1_Fujifilm-X-T4.RAF
+  rawler: Fujifilm X-T4 | readout 6384x4182x1 active 0,5 6252x4176 crop 6,13 6240x4160 | pattern RBGBRGGGRGGB | black [1022.0, 1022.0, 1022.0, 1022.0] white [16383.0, 16383.0, 16383.0] | wb 1.930/2.119 | matrix 1.3426 1.2136 0.5980 | orient 1 | cfa [A, D65] bps=16 | peak 16383 x5
+  libraw: Fujifilm X-T4 | readout 6384x4182x1 active 0,6 6246x4170 crop 6,18 6240x4155 | pattern GGRGGBGGBGGR | black [1022.0, 1022.0, 1022.0, 1022.0] white [16383.0, 16383.0, 16383.0] | wb 1.930/2.119 | matrix 1.3426 1.2136 0.5980 | orient 1 | fuji_compressed_load_raw() data_errors=0 warn=0x10000 flags=0x0 | peak 16383 x5
+  sensor data: 100.0000% identical, largest difference 0, shift 0,0
+  difference: 1% 0 median 0 99% 0 mean 0.000, 0 above 64
+== v1_Sony-a7III.ARW
+  rawler: Sony ILCE-7M3 | readout 6048x4024x1 active 0,0 6048x4024 crop 12,12 6000x4000 | pattern RGGB | black [512.0, 512.0, 512.0, 512.0] white [15360.0, 15360.0, 15360.0] | wb 2.219/1.758 | matrix 0.7374 1.3162 0.6552 | orient 1 | cfa [A, D65] bps=16 | peak 16636 x6
+  libraw: Sony ILCE-7M3 | readout 6048x4024x1 active 0,0 6024x4024 crop 12,12 6000x4000 | pattern RGGB | black [512.0, 512.0, 512.0, 512.0] white [16383.0, 16383.0, 16383.0] | wb 2.219/1.758 | matrix 0.7374 1.3162 0.6552 | orient 1 | sony_arw2_load_raw() data_errors=0 warn=0x0 flags=0x10070 | peak 16628 x231
+  sensor data: 30.2386% identical, largest difference 8, shift 0,0
+  difference: 1% -3 median -1 99% 3 mean -0.545, 0 above 64
+== v2_Canon-EOS-R8.CR3
+  rawler: Canon EOS R8 | readout 6188x4120x1 active 156,96 6022x4020 crop 168,108 6000x4000 | pattern RGGB | black [512.0, 512.0, 512.0, 512.0] white [12735.0, 12735.0, 12735.0] | wb 1.852/1.588 | matrix 0.9539 1.1998 0.6048 | orient 1 | cfa [A, D65] bps=16 | peak 3894 x1
+  libraw: Canon EOS R8 | readout 6188x4120x1 active 154,96 6022x4024 crop 168,108 6000x4000 | pattern RGGB | black [511.0, 511.0, 512.0, 512.0] white [16383.0, 16383.0, 16383.0] | wb 1.852/1.588 | matrix 0.9539 1.1998 0.6048 | orient 1 | crxLoadRaw() data_errors=0 warn=0x0 flags=0x0 | peak 3894 x1
+  sensor data: 100.0000% identical, largest difference 0, shift 0,0
+  difference: 1% 0 median 0 99% 0 mean 0.000, 0 above 64
+== v2_Fujifilm-X-T6-Compressed.RAF
+  rawler: REFUSED Error: Unknown camera, model 'X-T6', make: 'FUJIFILM', mode: ''
+  libraw: Fujifilm X-T6 | readout 7872x5196x1 active 0,6 7752x5178 crop 12,24 7728x5149 | pattern GGRGGBGGBGGR | black [1023.0, 1023.0, 1023.0, 1023.0] white [16383.0, 16383.0, 16383.0] | wb 1.825/2.106 | matrix none | orient 1 | fuji_compressed_load_raw() data_errors=0 warn=0x10000 flags=0x0 | peak 8040 x1
+== v1_Nikon-Z6III.NEF
+  rawler: Nikon Z 6 3 | readout 6064x4040x1 active 0,0 6064x4040 crop 8,4 6048x4032 | pattern RGGB | black [1008.0, 1008.0, 1008.0, 1008.0] white [15892.0, 15892.0, 15892.0] | wb 1.863/1.654 | matrix 1.1206 1.2847 0.7374 | orient 1 | cfa [A, D65] bps=16 | peak 16383 x16250
+  libraw: Nikon Z6_3 | readout 6064x4040x1 active 0,0 6064x4040 crop 8,4 6048x4032 | pattern RGGB | black [1008.0, 1008.0, 1008.0, 1008.0] white [16383.0, 16383.0, 16383.0] | wb 1.863/1.654 | matrix 1.1206 1.2847 0.7374 | orient 1 | nikon_load_raw() data_errors=0 warn=0x0 flags=0x10050 | peak 16383 x16250
+  sensor data: 25.0475% identical, largest difference 1, shift 0,0
+  difference: 1% -1 median -1 99% 0 mean -0.750, 0 above 64
+== v2_Nikon-Z8-HE.NEF
+  rawler: REFUSED Failed to decode image, possibly corrupt image: NEF compression Some(HighEfficency) is not supported
+  libraw: REFUSED Unsupported file format or not RAW file [nikon_he_load_raw()]
