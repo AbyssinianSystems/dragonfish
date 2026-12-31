@@ -53,6 +53,7 @@ File by file: [raw-spike-files.md](raw-spike-files.md).
 | Nikon and Sony compressed | rawler adds noise when it undoes the camera's tone curve. Nikon lossless files come out 1 lower on three quarters of the pixels | LibRaw. Not visible, but not lossless |
 | ProRAW, one converted NEF | Small differences of the same kind (1% to 99%: within 20 of 65535) | Not worked out |
 | Panasonic G9 | 107 pixels of 20 million differ by more than 64 | Not worked out |
+| Several colour matrices | rawler keeps them in a hash map, so their order changes from run to run. Code that takes "the first one" gives random colours | Pick by illuminant, never by order |
 | Default crop | LibRaw has none for 12 files where rawler has one. Fujifilm crops differ by a few rows | rawler |
 | Colour matrix, a7 IV | The two have different ones | Not worked out |
 | Fujifilm S5 Pro (sensor at 45 degrees) | Laid out differently, cannot be compared | Our develop step refuses it |

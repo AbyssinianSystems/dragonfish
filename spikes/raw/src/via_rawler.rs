@@ -47,9 +47,11 @@ fn inner(buf: &[u8]) -> Result<RawFrame, String> {
         Ph::BlackIsZero => (vec![], 1, 1, vec![levels[0]; img.cpp], "mono"),
     };
     let white = img.whitelevel.as_vec();
-    // D65 where the file or camera table has it, else whatever there is.
-    let matrix = img.color_matrix.get(&Illuminant::D65).or_else(|| img.color_matrix.values().next());
-    let illuminants: Vec<_> = img.color_matrix.keys().collect();
+    // rawler keeps the matrices in a hash map, whose order changes from run to run: sort by name.
+    let mut illuminants: Vec<_> = img.color_matrix.keys().collect();
+    illuminants.sort_by_key(|i| format!("{i:?}"));
+    // D65 where the file or camera table has it, else the first one.
+    let matrix = img.color_matrix.get(&Illuminant::D65).or_else(|| img.color_matrix.get(*illuminants.first()?));
     Ok(RawFrame {
         make: img.clean_make.clone(),
         model: img.clean_model.clone(),
